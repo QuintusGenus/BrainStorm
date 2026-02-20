@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: brainstorm
+Version: 0.1.0
+Summary: Multi-Agent Idea Lab: orchestrate multiple LLM providers to generate, critique, and plan business ideas.
+Requires-Python: >=3.11
+Requires-Dist: pydantic>=2.0
+Requires-Dist: python-dotenv>=1.0
+Requires-Dist: rich>=13.0
+Requires-Dist: textual>=0.40
+Requires-Dist: openai>=1.0
+Requires-Dist: anthropic>=0.30
+Requires-Dist: google-genai>=1.0
+Requires-Dist: fastapi>=0.100
+Requires-Dist: uvicorn[standard]>=0.20

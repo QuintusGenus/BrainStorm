@@ -1,0 +1,17 @@
+run = "pip install -e . && python -m src.web"
+language = "python3"
+entrypoint = "src/web.py"
+
+[nix]
+channel = "stable-24_05"
+
+[env]
+PYTHONUNBUFFERED = "1"
+
+[deployment]
+run = ["sh", "-c", "pip install -e . && python -m src.web"]
+deploymentTarget = "cloudrun"
+
+[[ports]]
+localPort = 8000
+externalPort = 80

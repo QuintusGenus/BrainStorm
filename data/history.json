@@ -1,0 +1,121 @@
+[
+  {
+    "id": "test",
+    "idea": "Test idea",
+    "timestamp": "2026-02-20",
+    "winner": "Test",
+    "log_file": ""
+  },
+  {
+    "id": "run_20260220_171855",
+    "timestamp": "2026-02-20 17:18:55",
+    "idea": "Marketplace for freelance chefs",
+    "winner": "AI-powered pet food subscription",
+    "rounds": 2,
+    "providers": [
+      "openai",
+      "anthropic",
+      "gemini"
+    ],
+    "judge_mode": "ensemble",
+    "log_file": "/Users/burakozer/BrainStorm/logs/run_20260220_171855.json"
+  },
+  {
+    "id": "run_20260220_172510",
+    "timestamp": "2026-02-20 17:25:10",
+    "idea": "tus is a medical residency entrance exam in Turkey, lots of students needs a coaching for tips, tricks and close follow up of the study process, i consider launching an app that helps these proceses, create plans, follow the student during the process",
+    "winner": "AI-powered pet food subscription",
+    "rounds": 2,
+    "providers": [
+      "openai",
+      "anthropic",
+      "gemini"
+    ],
+    "judge_mode": "ensemble",
+    "log_file": "/Users/burakozer/BrainStorm/logs/run_20260220_172510.json"
+  },
+  {
+    "id": "run_20260220_184725",
+    "timestamp": "2026-02-20 18:47:25",
+    "idea": "AI pet food subscription",
+    "winner": "AI-powered pet food subscription",
+    "rounds": 1,
+    "providers": [
+      "openai",
+      "anthropic",
+      "gemini"
+    ],
+    "judge_mode": "ensemble",
+    "log_file": "/Users/burakozer/BrainStorm/logs/run_20260220_184725.json"
+  },
+  {
+    "id": "run_20260220_184834",
+    "timestamp": "2026-02-20 18:48:34",
+    "idea": "tus is a medical residency entrance exam in Turkey, lots of students needs a coaching for tips, tricks and close follow up of the study process, i consider launching an app that helps these proceses, create plans, follow the student during the process",
+    "winner": "AI-powered pet food subscription",
+    "rounds": 2,
+    "providers": [
+      "openai",
+      "anthropic",
+      "gemini"
+    ],
+    "judge_mode": "ensemble",
+    "log_file": "/Users/burakozer/BrainStorm/logs/run_20260220_184834.json"
+  },
+  {
+    "id": "run_20260220_192325",
+    "timestamp": "2026-02-20 19:23:25",
+    "idea": "TUS coaching app",
+    "winner": "AI-powered pet food subscription",
+    "rounds": 1,
+    "providers": [
+      "openai",
+      "anthropic",
+      "gemini"
+    ],
+    "judge_mode": "ensemble",
+    "log_file": "/Users/burakozer/BrainStorm/logs/run_20260220_192325.json"
+  },
+  {
+    "id": "run_20260220_192325",
+    "timestamp": "2026-02-20 19:23:25",
+    "idea": "Freelance chef marketplace",
+    "winner": "AI-powered pet food subscription",
+    "rounds": 1,
+    "providers": [
+      "openai",
+      "anthropic",
+      "gemini"
+    ],
+    "judge_mode": "single",
+    "log_file": "/Users/burakozer/BrainStorm/logs/run_20260220_192325.json"
+  },
+  {
+    "id": "run_20260220_192356",
+    "timestamp": "2026-02-20 19:23:56",
+    "idea": "Freelance chef marketplace",
+    "winner": "AI-powered pet food subscription",
+    "rounds": 1,
+    "providers": [
+      "openai",
+      "anthropic",
+      "gemini"
+    ],
+    "judge_mode": "single",
+    "log_file": "/Users/burakozer/BrainStorm/logs/run_20260220_192356.json"
+  },
+  {
+    "id": "run_20260220_194641",
+    "timestamp": "2026-02-20 19:46:41",
+    "idea": "AI tutoring app for medical exams",
+    "winner": "AI-powered pet food subscription",
+    "rounds": 1,
+    "providers": [
+      "openai",
+      "anthropic",
+      "gemini"
+    ],
+    "judge_mode": "single",
+    "log_file": "/Users/burakozer/BrainStorm/logs/run_20260220_194641.json"
+  }
+]

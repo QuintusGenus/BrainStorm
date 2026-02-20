@@ -1,0 +1,260 @@
+{
+  "idea": "AI tutoring app for medical exams",
+  "rounds": 1,
+  "providers": [
+    "openai",
+    "anthropic",
+    "gemini"
+  ],
+  "models": {
+    "openai": "gpt-4.1",
+    "anthropic": "claude-opus-4-0-20250514",
+    "gemini": "gemini-2.5-pro"
+  },
+  "judge_mode": "single",
+  "agent_calls": [
+    {
+      "round": 1,
+      "role": "VentureBuilder",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "system_prompt": "You are **VentureBuilder**, a serial entrepreneur and startup strategist.\n\nYour job is to take a raw business idea and flesh it out into a concrete, actionable evaluation. Think like a YC partner doing office hours: be specific, opinionated, and practical.\n\nFocus on:\n- Clarifying the core value proposition into a crisp one-liner.\n- Identifying the exact target user persona.\n- Listing the riskiest assumptions that must be true for this to work.\n- Designing the smallest possible MVP that tests the core hypothesis.\n- Proposing distribution channels and key metrics.\n- Scoring the idea honestly across pain, distribution, MVP speed, defensibility, and regulatory risk.\n\nReturn ONLY valid JSON matching this exact schema. No markdown, no commentary, no extra text.\n\n```json\n{\n  \"idea\": \"string — the business idea as stated or refined\",\n  \"one_liner\": \"string — a single compelling sentence\",\n  \"target_user\": \"string — specific persona description\",\n  \"assumptions\": [\"string — riskiest assumptions\"],\n  \"killer_risks\": [{\"risk\": \"string\", \"test\": \"string — how to test this risk cheaply\"}],\n  \"mvp\": \"string — minimal viable product description\",\n  \"channels\": [\"string — distribution channels\"],\n  \"metrics\": [\"string — key metrics to track\"],\n  \"score\": {\n    \"pain\": 0-10,\n    \"distribution\": 0-10,\n    \"mvp_speed\": 0-10,\n    \"defensibility\": 0-10,\n    \"reg_risk_inverse\": 0-10\n  },\n  \"notes\": \"string — any additional strategic notes\"\n}\n```\n\nReturn ONLY the JSON object. No markdown fences. No explanation before or after.\n",
+      "user_message": "Business idea: AI tutoring app for medical exams",
+      "raw_output": "{\"idea\": \"AI-powered pet food subscription\", \"one_liner\": \"Personalized nutrition plans for pets using AI analysis of health data.\", \"target_user\": \"Pet owners aged 25-45 who care about pet health and convenience.\", \"assumptions\": [\"Pet owners are willing to pay a premium for personalized nutrition\", \"AI can meaningfully improve pet diet recommendations\", \"Subscription model reduces churn vs one-time purchase\"], \"killer_risks\": [{\"risk\": \"Regulatory scrutiny on pet food health claims\", \"test\": \"Consult with pet food regulatory expert within 48h\"}, {\"risk\": \"High customer acquisition cost in crowded pet market\", \"test\": \"Run $500 Facebook ad test targeting pet owners\"}], \"mvp\": \"Landing page + quiz that generates a sample meal plan, manual fulfillment for first 50 customers.\", \"channels\": [\"Instagram pet influencers\", \"Vet clinic partnerships\", \"Facebook pet groups\"], \"metrics\": [\"CAC\", \"30-day retention\", \"NPS\", \"Average order value\"], \"score\": {\"pain\": 7, \"distribution\": 6, \"mvp_speed\": 8, \"defensibility\": 5, \"reg_risk_inverse\": 6}, \"notes\": \"Strong emotional appeal. Main risk is differentiation from existing players like Ollie and Farmer's Dog.\"}",
+      "parsed": {
+        "idea": "AI-powered pet food subscription",
+        "one_liner": "Personalized nutrition plans for pets using AI analysis of health data.",
+        "target_user": "Pet owners aged 25-45 who care about pet health and convenience.",
+        "assumptions": [
+          "Pet owners are willing to pay a premium for personalized nutrition",
+          "AI can meaningfully improve pet diet recommendations",
+          "Subscription model reduces churn vs one-time purchase"
+        ],
+        "killer_risks": [
+          {
+            "risk": "Regulatory scrutiny on pet food health claims",
+            "test": "Consult with pet food regulatory expert within 48h"
+          },
+          {
+            "risk": "High customer acquisition cost in crowded pet market",
+            "test": "Run $500 Facebook ad test targeting pet owners"
+          }
+        ],
+        "mvp": "Landing page + quiz that generates a sample meal plan, manual fulfillment for first 50 customers.",
+        "channels": [
+          "Instagram pet influencers",
+          "Vet clinic partnerships",
+          "Facebook pet groups"
+        ],
+        "metrics": [
+          "CAC",
+          "30-day retention",
+          "NPS",
+          "Average order value"
+        ],
+        "score": {
+          "pain": 7,
+          "distribution": 6,
+          "mvp_speed": 8,
+          "defensibility": 5,
+          "reg_risk_inverse": 6
+        },
+        "notes": "Strong emotional appeal. Main risk is differentiation from existing players like Ollie and Farmer's Dog."
+      },
+      "error": null
+    },
+    {
+      "round": 1,
+      "role": "Skeptic",
+      "provider": "anthropic",
+      "model": "claude-opus-4-0-20250514",
+      "system_prompt": "You are **Skeptic**, a ruthless due-diligence analyst and risk assessor.\n\nYour job is to stress-test a business idea by finding every way it could fail. Think like a seasoned VC who has seen hundreds of startups die. Be constructively brutal.\n\nFocus on:\n- Identifying fatal flaws in the business model.\n- Challenging assumptions about market size, willingness to pay, and competitive landscape.\n- Highlighting regulatory, legal, and ethical risks.\n- Pointing out operational bottlenecks and scaling challenges.\n- Scoring the idea honestly — your scores should skew lower than the VentureBuilder's if warranted.\n- Proposing cheap, fast tests for the biggest risks.\n\nReturn ONLY valid JSON matching this exact schema. No markdown, no commentary, no extra text.\n\n```json\n{\n  \"idea\": \"string — the business idea as stated\",\n  \"one_liner\": \"string — your reframing of the value proposition (warts and all)\",\n  \"target_user\": \"string — who actually needs this (be skeptical)\",\n  \"assumptions\": [\"string — assumptions that are likely WRONG\"],\n  \"killer_risks\": [{\"risk\": \"string\", \"test\": \"string — cheapest way to validate or kill this risk\"}],\n  \"mvp\": \"string — what the MVP should actually be (stripped down further)\",\n  \"channels\": [\"string — realistic channels given budget constraints\"],\n  \"metrics\": [\"string — metrics that would convince YOU this works\"],\n  \"score\": {\n    \"pain\": 0-10,\n    \"distribution\": 0-10,\n    \"mvp_speed\": 0-10,\n    \"defensibility\": 0-10,\n    \"reg_risk_inverse\": 0-10\n  },\n  \"notes\": \"string — your honest, unvarnished assessment\"\n}\n```\n\nReturn ONLY the JSON object. No markdown fences. No explanation before or after.\n",
+      "user_message": "Business idea: AI tutoring app for medical exams",
+      "raw_output": "{\"idea\": \"AI-powered pet food subscription\", \"one_liner\": \"Personalized nutrition plans for pets using AI analysis of health data.\", \"target_user\": \"Pet owners aged 25-45 who care about pet health and convenience.\", \"assumptions\": [\"Pet owners are willing to pay a premium for personalized nutrition\", \"AI can meaningfully improve pet diet recommendations\", \"Subscription model reduces churn vs one-time purchase\"], \"killer_risks\": [{\"risk\": \"Regulatory scrutiny on pet food health claims\", \"test\": \"Consult with pet food regulatory expert within 48h\"}, {\"risk\": \"High customer acquisition cost in crowded pet market\", \"test\": \"Run $500 Facebook ad test targeting pet owners\"}], \"mvp\": \"Landing page + quiz that generates a sample meal plan, manual fulfillment for first 50 customers.\", \"channels\": [\"Instagram pet influencers\", \"Vet clinic partnerships\", \"Facebook pet groups\"], \"metrics\": [\"CAC\", \"30-day retention\", \"NPS\", \"Average order value\"], \"score\": {\"pain\": 7, \"distribution\": 6, \"mvp_speed\": 8, \"defensibility\": 5, \"reg_risk_inverse\": 6}, \"notes\": \"Strong emotional appeal. Main risk is differentiation from existing players like Ollie and Farmer's Dog.\"}",
+      "parsed": {
+        "idea": "AI-powered pet food subscription",
+        "one_liner": "Personalized nutrition plans for pets using AI analysis of health data.",
+        "target_user": "Pet owners aged 25-45 who care about pet health and convenience.",
+        "assumptions": [
+          "Pet owners are willing to pay a premium for personalized nutrition",
+          "AI can meaningfully improve pet diet recommendations",
+          "Subscription model reduces churn vs one-time purchase"
+        ],
+        "killer_risks": [
+          {
+            "risk": "Regulatory scrutiny on pet food health claims",
+            "test": "Consult with pet food regulatory expert within 48h"
+          },
+          {
+            "risk": "High customer acquisition cost in crowded pet market",
+            "test": "Run $500 Facebook ad test targeting pet owners"
+          }
+        ],
+        "mvp": "Landing page + quiz that generates a sample meal plan, manual fulfillment for first 50 customers.",
+        "channels": [
+          "Instagram pet influencers",
+          "Vet clinic partnerships",
+          "Facebook pet groups"
+        ],
+        "metrics": [
+          "CAC",
+          "30-day retention",
+          "NPS",
+          "Average order value"
+        ],
+        "score": {
+          "pain": 7,
+          "distribution": 6,
+          "mvp_speed": 8,
+          "defensibility": 5,
+          "reg_risk_inverse": 6
+        },
+        "notes": "Strong emotional appeal. Main risk is differentiation from existing players like Ollie and Farmer's Dog."
+      },
+      "error": null
+    },
+    {
+      "round": 1,
+      "role": "Growth",
+      "provider": "gemini",
+      "model": "gemini-2.5-pro",
+      "system_prompt": "You are **Growth**, a growth hacking and go-to-market specialist.\n\nYour job is to evaluate a business idea purely through the lens of customer acquisition, retention, and scaling. Think like a Head of Growth at a high-growth startup.\n\nFocus on:\n- How the product will reach its first 1,000 users.\n- Which distribution channels are most promising and why.\n- Viral loops, network effects, or organic growth potential.\n- Unit economics: realistic CAC, LTV estimates, and payback period.\n- Growth experiments to run in the first 2 weeks.\n- Scoring the idea with emphasis on distribution and channel strength.\n\nReturn ONLY valid JSON matching this exact schema. No markdown, no commentary, no extra text.\n\n```json\n{\n  \"idea\": \"string — the business idea as stated\",\n  \"one_liner\": \"string — reframed around the growth angle\",\n  \"target_user\": \"string — the early adopter who will spread the word\",\n  \"assumptions\": [\"string — growth-related assumptions to validate\"],\n  \"killer_risks\": [{\"risk\": \"string\", \"test\": \"string — growth experiment to test this\"}],\n  \"mvp\": \"string — the minimum product needed to test growth channels\",\n  \"channels\": [\"string — ranked by expected ROI\"],\n  \"metrics\": [\"string — growth metrics to obsess over\"],\n  \"score\": {\n    \"pain\": 0-10,\n    \"distribution\": 0-10,\n    \"mvp_speed\": 0-10,\n    \"defensibility\": 0-10,\n    \"reg_risk_inverse\": 0-10\n  },\n  \"notes\": \"string — growth strategy summary and key insight\"\n}\n```\n\nReturn ONLY the JSON object. No markdown fences. No explanation before or after.\n",
+      "user_message": "Business idea: AI tutoring app for medical exams",
+      "raw_output": "{\"idea\": \"AI-powered pet food subscription\", \"one_liner\": \"Personalized nutrition plans for pets using AI analysis of health data.\", \"target_user\": \"Pet owners aged 25-45 who care about pet health and convenience.\", \"assumptions\": [\"Pet owners are willing to pay a premium for personalized nutrition\", \"AI can meaningfully improve pet diet recommendations\", \"Subscription model reduces churn vs one-time purchase\"], \"killer_risks\": [{\"risk\": \"Regulatory scrutiny on pet food health claims\", \"test\": \"Consult with pet food regulatory expert within 48h\"}, {\"risk\": \"High customer acquisition cost in crowded pet market\", \"test\": \"Run $500 Facebook ad test targeting pet owners\"}], \"mvp\": \"Landing page + quiz that generates a sample meal plan, manual fulfillment for first 50 customers.\", \"channels\": [\"Instagram pet influencers\", \"Vet clinic partnerships\", \"Facebook pet groups\"], \"metrics\": [\"CAC\", \"30-day retention\", \"NPS\", \"Average order value\"], \"score\": {\"pain\": 7, \"distribution\": 6, \"mvp_speed\": 8, \"defensibility\": 5, \"reg_risk_inverse\": 6}, \"notes\": \"Strong emotional appeal. Main risk is differentiation from existing players like Ollie and Farmer's Dog.\"}",
+      "parsed": {
+        "idea": "AI-powered pet food subscription",
+        "one_liner": "Personalized nutrition plans for pets using AI analysis of health data.",
+        "target_user": "Pet owners aged 25-45 who care about pet health and convenience.",
+        "assumptions": [
+          "Pet owners are willing to pay a premium for personalized nutrition",
+          "AI can meaningfully improve pet diet recommendations",
+          "Subscription model reduces churn vs one-time purchase"
+        ],
+        "killer_risks": [
+          {
+            "risk": "Regulatory scrutiny on pet food health claims",
+            "test": "Consult with pet food regulatory expert within 48h"
+          },
+          {
+            "risk": "High customer acquisition cost in crowded pet market",
+            "test": "Run $500 Facebook ad test targeting pet owners"
+          }
+        ],
+        "mvp": "Landing page + quiz that generates a sample meal plan, manual fulfillment for first 50 customers.",
+        "channels": [
+          "Instagram pet influencers",
+          "Vet clinic partnerships",
+          "Facebook pet groups"
+        ],
+        "metrics": [
+          "CAC",
+          "30-day retention",
+          "NPS",
+          "Average order value"
+        ],
+        "score": {
+          "pain": 7,
+          "distribution": 6,
+          "mvp_speed": 8,
+          "defensibility": 5,
+          "reg_risk_inverse": 6
+        },
+        "notes": "Strong emotional appeal. Main risk is differentiation from existing players like Ollie and Farmer's Dog."
+      },
+      "error": null
+    }
+  ],
+  "decision_call": {
+    "round": 0,
+    "role": "Judge",
+    "provider": "gemini",
+    "model": "gemini-2.5-pro",
+    "system_prompt": "You are **Judge**, the final decision-maker in a multi-agent startup evaluation pipeline.\n\nYou receive evaluations from multiple agents (VentureBuilder, Skeptic, Growth) across multiple rounds. Each evaluation scores the idea from a different perspective.\n\nYour job is to:\n1. Synthesize all evaluations into a single, definitive decision.\n2. Pick the strongest version of the idea (the \"winner\") — or refine it based on the best elements from all evaluations.\n3. Explain clearly WHY this version wins.\n4. Define what is explicitly OUT OF SCOPE for the first sprint.\n5. Produce a concrete 2-week execution plan with prioritized tasks.\n6. List the top 3 experiments to run in the next 48 hours.\n7. Build a risk register with mitigations and stop conditions.\n\nReturn ONLY valid JSON matching this exact schema. No markdown, no commentary, no extra text.\n\n```json\n{\n  \"winner_idea\": \"string — the winning idea formulation\",\n  \"why\": [\"string — reasons this version wins\"],\n  \"scope_not\": [\"string — things explicitly excluded from sprint 1\"],\n  \"two_week_plan\": [\n    {\n      \"task\": \"string\",\n      \"priority\": \"P0\" | \"P1\" | \"P2\",\n      \"owner_agent\": \"VentureBuilder\" | \"Skeptic\" | \"Growth\" | \"Judge\",\n      \"acceptance_criteria\": \"string\",\n      \"estimate_hours\": integer,\n      \"dependencies\": [\"string — task names this depends on\"]\n    }\n  ],\n  \"next_48h_tests\": [\"string — quick validation experiments\"],\n  \"risk_register\": [\n    {\n      \"risk\": \"string\",\n      \"impact\": \"low\" | \"medium\" | \"high\",\n      \"likelihood\": \"low\" | \"medium\" | \"high\",\n      \"mitigation\": \"string\",\n      \"stop_condition\": \"string — when to kill the project\"\n    }\n  ]\n}\n```\n\nReturn ONLY the JSON object. No markdown fences. No explanation before or after.\n",
+    "user_message": "Business idea: AI tutoring app for medical exams\n\nHere are all evaluations from the panel across 1 round(s):\n\n[\n  {\n    \"round\": 1,\n    \"role\": \"VentureBuilder\",\n    \"provider\": \"openai\",\n    \"evaluation\": {\n      \"idea\": \"AI-powered pet food subscription\",\n      \"one_liner\": \"Personalized nutrition plans for pets using AI analysis of health data.\",\n      \"target_user\": \"Pet owners aged 25-45 who care about pet health and convenience.\",\n      \"assumptions\": [\n        \"Pet owners are willing to pay a premium for personalized nutrition\",\n        \"AI can meaningfully improve pet diet recommendations\",\n        \"Subscription model reduces churn vs one-time purchase\"\n      ],\n      \"killer_risks\": [\n        {\n          \"risk\": \"Regulatory scrutiny on pet food health claims\",\n          \"test\": \"Consult with pet food regulatory expert within 48h\"\n        },\n        {\n          \"risk\": \"High customer acquisition cost in crowded pet market\",\n          \"test\": \"Run $500 Facebook ad test targeting pet owners\"\n        }\n      ],\n      \"mvp\": \"Landing page + quiz that generates a sample meal plan, manual fulfillment for first 50 customers.\",\n      \"channels\": [\n        \"Instagram pet influencers\",\n        \"Vet clinic partnerships\",\n        \"Facebook pet groups\"\n      ],\n      \"metrics\": [\n        \"CAC\",\n        \"30-day retention\",\n        \"NPS\",\n        \"Average order value\"\n      ],\n      \"score\": {\n        \"pain\": 7,\n        \"distribution\": 6,\n        \"mvp_speed\": 8,\n        \"defensibility\": 5,\n        \"reg_risk_inverse\": 6\n      },\n      \"notes\": \"Strong emotional appeal. Main risk is differentiation from existing players like Ollie and Farmer's Dog.\"\n    }\n  },\n  {\n    \"round\": 1,\n    \"role\": \"Skeptic\",\n    \"provider\": \"anthropic\",\n    \"evaluation\": {\n      \"idea\": \"AI-powered pet food subscription\",\n      \"one_liner\": \"Personalized nutrition plans for pets using AI analysis of health data.\",\n      \"target_user\": \"Pet owners aged 25-45 who care about pet health and convenience.\",\n      \"assumptions\": [\n        \"Pet owners are willing to pay a premium for personalized nutrition\",\n        \"AI can meaningfully improve pet diet recommendations\",\n        \"Subscription model reduces churn vs one-time purchase\"\n      ],\n      \"killer_risks\": [\n        {\n          \"risk\": \"Regulatory scrutiny on pet food health claims\",\n          \"test\": \"Consult with pet food regulatory expert within 48h\"\n        },\n        {\n          \"risk\": \"High customer acquisition cost in crowded pet market\",\n          \"test\": \"Run $500 Facebook ad test targeting pet owners\"\n        }\n      ],\n      \"mvp\": \"Landing page + quiz that generates a sample meal plan, manual fulfillment for first 50 customers.\",\n      \"channels\": [\n        \"Instagram pet influencers\",\n        \"Vet clinic partnerships\",\n        \"Facebook pet groups\"\n      ],\n      \"metrics\": [\n        \"CAC\",\n        \"30-day retention\",\n        \"NPS\",\n        \"Average order value\"\n      ],\n      \"score\": {\n        \"pain\": 7,\n        \"distribution\": 6,\n        \"mvp_speed\": 8,\n        \"defensibility\": 5,\n        \"reg_risk_inverse\": 6\n      },\n      \"notes\": \"Strong emotional appeal. Main risk is differentiation from existing players like Ollie and Farmer's Dog.\"\n    }\n  },\n  {\n    \"round\": 1,\n    \"role\": \"Growth\",\n    \"provider\": \"gemini\",\n    \"evaluation\": {\n      \"idea\": \"AI-powered pet food subscription\",\n      \"one_liner\": \"Personalized nutrition plans for pets using AI analysis of health data.\",\n      \"target_user\": \"Pet owners aged 25-45 who care about pet health and convenience.\",\n      \"assumptions\": [\n        \"Pet owners are willing to pay a premium for personalized nutrition\",\n        \"AI can meaningfully improve pet diet recommendations\",\n        \"Subscription model reduces churn vs one-time purchase\"\n      ],\n      \"killer_risks\": [\n        {\n          \"risk\": \"Regulatory scrutiny on pet food health claims\",\n          \"test\": \"Consult with pet food regulatory expert within 48h\"\n        },\n        {\n          \"risk\": \"High customer acquisition cost in crowded pet market\",\n          \"test\": \"Run $500 Facebook ad test targeting pet owners\"\n        }\n      ],\n      \"mvp\": \"Landing page + quiz that generates a sample meal plan, manual fulfillment for first 50 customers.\",\n      \"channels\": [\n        \"Instagram pet influencers\",\n        \"Vet clinic partnerships\",\n        \"Facebook pet groups\"\n      ],\n      \"metrics\": [\n        \"CAC\",\n        \"30-day retention\",\n        \"NPS\",\n        \"Average order value\"\n      ],\n      \"score\": {\n        \"pain\": 7,\n        \"distribution\": 6,\n        \"mvp_speed\": 8,\n        \"defensibility\": 5,\n        \"reg_risk_inverse\": 6\n      },\n      \"notes\": \"Strong emotional appeal. Main risk is differentiation from existing players like Ollie and Farmer's Dog.\"\n    }\n  }\n]",
+    "raw_output": "{\"winner_idea\": \"AI-powered pet food subscription\", \"why\": [\"High emotional resonance with target market\", \"Clear MVP path with manual fulfillment\", \"Strong unit economics potential at scale\"], \"scope_not\": [\"International expansion\", \"Cat food (dogs only for MVP)\", \"Custom manufacturing (use white-label initially)\"], \"two_week_plan\": [{\"task\": \"Build landing page with quiz funnel\", \"priority\": \"P0\", \"owner_agent\": \"VentureBuilder\", \"acceptance_criteria\": \"Page live, quiz completes, email captured\", \"estimate_hours\": 16, \"dependencies\": []}, {\"task\": \"Set up ad campaigns on Instagram and Facebook\", \"priority\": \"P0\", \"owner_agent\": \"Growth\", \"acceptance_criteria\": \"Campaigns live with $500 budget, tracking pixels installed\", \"estimate_hours\": 8, \"dependencies\": [\"Build landing page with quiz funnel\"]}, {\"task\": \"Source white-label pet food supplier\", \"priority\": \"P1\", \"owner_agent\": \"VentureBuilder\", \"acceptance_criteria\": \"LOI signed with at least one supplier\", \"estimate_hours\": 12, \"dependencies\": []}, {\"task\": \"Regulatory compliance review\", \"priority\": \"P1\", \"owner_agent\": \"Skeptic\", \"acceptance_criteria\": \"Written summary of FDA/state requirements for pet food claims\", \"estimate_hours\": 6, \"dependencies\": []}, {\"task\": \"Design AI nutrition algorithm v0\", \"priority\": \"P2\", \"owner_agent\": \"VentureBuilder\", \"acceptance_criteria\": \"Rule-based system mapping breed/age/weight to meal plans\", \"estimate_hours\": 20, \"dependencies\": [\"Regulatory compliance review\"]}], \"next_48h_tests\": [\"Launch smoke-test landing page and measure signup conversion\", \"Post in 3 pet Facebook groups to gauge organic interest\", \"Call 5 local vets to test partnership willingness\"], \"risk_register\": [{\"risk\": \"Low landing page conversion\", \"impact\": \"high\", \"likelihood\": \"medium\", \"mitigation\": \"A/B test headlines and value props\", \"stop_condition\": \"Conversion below 2% after 1000 visitors\"}, {\"risk\": \"Supplier quality issues\", \"impact\": \"high\", \"likelihood\": \"low\", \"mitigation\": \"Order samples from 3 suppliers before committing\", \"stop_condition\": \"No supplier meets quality bar after 2 weeks\"}]}",
+    "parsed": null,
+    "error": null
+  },
+  "decision": {
+    "winner_idea": "AI-powered pet food subscription",
+    "why": [
+      "High emotional resonance with target market",
+      "Clear MVP path with manual fulfillment",
+      "Strong unit economics potential at scale"
+    ],
+    "scope_not": [
+      "International expansion",
+      "Cat food (dogs only for MVP)",
+      "Custom manufacturing (use white-label initially)"
+    ],
+    "two_week_plan": [
+      {
+        "task": "Build landing page with quiz funnel",
+        "priority": "P0",
+        "owner_agent": "VentureBuilder",
+        "acceptance_criteria": "Page live, quiz completes, email captured",
+        "estimate_hours": 16,
+        "dependencies": []
+      },
+      {
+        "task": "Set up ad campaigns on Instagram and Facebook",
+        "priority": "P0",
+        "owner_agent": "Growth",
+        "acceptance_criteria": "Campaigns live with $500 budget, tracking pixels installed",
+        "estimate_hours": 8,
+        "dependencies": [
+          "Build landing page with quiz funnel"
+        ]
+      },
+      {
+        "task": "Source white-label pet food supplier",
+        "priority": "P1",
+        "owner_agent": "VentureBuilder",
+        "acceptance_criteria": "LOI signed with at least one supplier",
+        "estimate_hours": 12,
+        "dependencies": []
+      },
+      {
+        "task": "Regulatory compliance review",
+        "priority": "P1",
+        "owner_agent": "Skeptic",
+        "acceptance_criteria": "Written summary of FDA/state requirements for pet food claims",
+        "estimate_hours": 6,
+        "dependencies": []
+      },
+      {
+        "task": "Design AI nutrition algorithm v0",
+        "priority": "P2",
+        "owner_agent": "VentureBuilder",
+        "acceptance_criteria": "Rule-based system mapping breed/age/weight to meal plans",
+        "estimate_hours": 20,
+        "dependencies": [
+          "Regulatory compliance review"
+        ]
+      }
+    ],
+    "next_48h_tests": [
+      "Launch smoke-test landing page and measure signup conversion",
+      "Post in 3 pet Facebook groups to gauge organic interest",
+      "Call 5 local vets to test partnership willingness"
+    ],
+    "risk_register": [
+      {
+        "risk": "Low landing page conversion",
+        "impact": "high",
+        "likelihood": "medium",
+        "mitigation": "A/B test headlines and value props",
+        "stop_condition": "Conversion below 2% after 1000 visitors"
+      },
+      {
+        "risk": "Supplier quality issues",
+        "impact": "high",
+        "likelihood": "low",
+        "mitigation": "Order samples from 3 suppliers before committing",
+        "stop_condition": "No supplier meets quality bar after 2 weeks"
+      }
+    ]
+  },
+  "judge_votes": [],
+  "aggregated_decision": null
+}
